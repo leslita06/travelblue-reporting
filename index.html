@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Travel Blue · Reporting voyages</title>
+<link rel="icon" href="assets/symbole-navy.png">
+<link rel="stylesheet" href="assets/style.css?v=20261201c">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><img src="assets/logo-blanc.png" alt="Travel Blue"></div>
+  <div class="side-label">Espace entreprise</div>
+  <nav class="nav">
+    <a href="#synthese" class="on"><svg viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>Synthèse</a>
+    <a href="#avenir"><svg viewBox="0 0 24 24"><path d="M3 9h18M7 3v4M17 3v4M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>Voyages à venir</a>
+    <a href="#depenses"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dépenses</a>
+    <a href="#politique"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.4-8 9-4.6-.6-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Politique voyage</a>
+    <a href="#detail"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Détail des voyages</a>
+  </nav>
+  <div class="side-label">Travel Blue</div>
+  <nav class="nav nav-ag">
+    <a href="#agence" data-view="agence"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>Vue agence</a>
+  </nav>
+  <div class="side-help">
+    <div class="sh-t"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3v5h-5"/></svg>Mis à jour en continu</div>
+    <p>Chaque billet émis, chaque nuit réservée et chaque facture remontent ici automatiquement.</p>
+    <div class="sh-t"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Votre travel manager</div>
+    <p>Assistance WhatsApp 24 h/24, 7 j/7.</p>
+  </div>
+</aside>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-view="client" role="tab">Espace entreprise</button>
+    <button class="tab" data-view="agence" role="tab">Vue agence</button>
+    <button class="btn-pdf" id="pdf"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="lg">Exporter en PDF</span><span class="sm">PDF</span></button>
+  </div>
+  <header class="top">
+    <div class="top-l">
+      <div class="crumb">Reporting voyages</div>
+      <h1 id="nomClient">—</h1>
+      <div class="sub" id="secteur">—</div>
+    </div>
+    <div class="top-r">
+      <label class="sel"><span>Entreprise</span>
+        <select id="fClient"></select></label>
+      <label class="sel"><span>Période</span>
+        <select id="fPeriode">
+          <option value="ytd">Janvier – novembre 2026</option>
+          <option value="r12">12 derniers mois</option>
+          <option value="dec">Décembre 2026</option>
+          <option value="t4">Octobre – novembre 2026</option>
+          <option value="t3">3ᵉ trimestre 2026</option>
+          <option value="2025">Année 2025</option>
+        </select></label>
+      <label class="sel"><span>Département</span>
+        <select id="fService"></select></label>
+      <label class="sel"><span>Destination</span>
+        <select id="fDest"></select></label>
+    </div>
+  </header>
+
+  <div class="live"><span class="dot"></span>Données à jour au <b id="maj">—</b> · montants en FCFA TTC</div>
+
+  <section id="synthese" class="kpis"></section>
+
+  <section id="avenir" class="card">
+    <div class="card-h">
+      <div><h2>Voyages à venir</h2><p>Billets émis, options et demandes en cours de traitement par votre travel manager.</p></div>
+      <span class="pill" id="nbAvenir"></span>
+    </div>
+    <div class="trips" id="tripsAvenir"></div>
+  </section>
+
+  <section id="depenses" class="grid2">
+    <div class="card span2">
+      <div class="card-h"><div><h2>Dépenses mensuelles (FCFA TTC)</h2><p>Par poste, comparées à la même période de l'année précédente.</p></div>
+        <div class="legend" id="legMois"></div></div>
+      <div class="chart tall"><canvas id="cMois"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h2>Destinations (FCFA TTC)</h2><p>Les dix destinations qui pèsent le plus.</p></div></div>
+      <div class="chart tall"><canvas id="cDest"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h2>Répartition par poste (FCFA TTC)</h2><p>Part de chaque poste dans les dépenses TTC.</p></div></div>
+      <div class="donut-wrap"><div class="chart donut"><canvas id="cPoste"></canvas><div class="donut-c" id="donutC"></div></div><ul class="dl" id="lPoste"></ul></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h2>Par service (FCFA TTC)</h2><p>Qui voyage, et pour combien.</p></div></div>
+      <div class="bars" id="bService"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h2>Compagnies aériennes (FCFA TTC)</h2><p>Billets émis par compagnie.</p></div></div>
+      <div class="bars" id="bCie"></div>
+    </div>
+    <div class="card span2">
+      <div class="card-h"><div><h2>Top 10 voyageurs (FCFA TTC)</h2><p>Dépense totale par voyageur sur la période, avec son nombre de voyages et son taux de conformité.</p></div></div>
+      <div class="bars top10" id="bTop"></div>
+    </div>
+  </section>
+
+  <section id="politique" class="grid2">
+    <div class="card">
+      <div class="card-h"><div><h2>Respect de la politique voyage</h2><p>Classe économique sous 7 h de vol, premium au-delà · hôtel ≤ 180 €/nuit · réservation 7 jours avant.</p></div></div>
+      <div class="conf">
+        <div class="gauge"><canvas id="cConf"></canvas><div class="g-c" id="gConf"></div></div>
+        <ul class="motifs" id="motifs"></ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h2>Anticipation des réservations</h2><p>Nombre de voyages selon le délai entre la demande et le départ.</p></div></div>
+      <div class="chart"><canvas id="cAnticip"></canvas></div>
+      <div class="hint" id="hintAnticip"></div>
+    </div>
+  </section>
+
+  <section id="detail" class="card">
+    <div class="card-h">
+      <div><h2>Détail des voyages</h2><p>Les voyages de la période, du plus récent au plus ancien.</p></div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Voyageur, destination…"></div>
+    </div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr>
+      <th>Départ</th><th>Voyageur</th><th>Département</th><th>Destination</th><th>Compagnie · classe</th><th class="r">Nuits</th><th class="r">Total FCFA TTC</th><th>Politique</th>
+    </tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="tbl-foot"><span id="tCount"></span><button id="more" class="btn">Afficher plus</button></div>
+  </section>
+
+  <section id="agence" class="view-agence" hidden>
+    <div class="card">
+      <div class="card-h"><div><h2>Comparatif des entreprises clientes</h2><p>Mêmes indicateurs pour chaque client sur la période choisie.</p></div></div>
+      <div class="tbl-wrap"><table class="tbl cmp"><thead><tr>
+        <th>Entreprise</th><th class="r">Dépenses (FCFA TTC)</th><th class="r">Voyages</th><th class="r">Coût moyen (FCFA TTC)</th><th class="r">Délai moyen</th><th class="r">Conformité</th><th class="r">Économies (FCFA TTC)</th><th class="r">CO₂ estimé</th>
+      </tr></thead><tbody id="tAgence"></tbody></table></div>
+    </div>
+    <div class="grid2">
+      <div class="card span2">
+        <div class="card-h"><div><h2>Dépenses mensuelles par client (FCFA TTC)</h2><p>Évolution comparée des trois portefeuilles.</p></div><div class="legend" id="legAg"></div></div>
+        <div class="chart tall"><canvas id="cAgMois"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Conformité par client</h2><p>Part des voyages conformes à la politique de chaque entreprise.</p></div></div>
+        <div class="chart"><canvas id="cAgConf"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Anticipation par client</h2><p>Délai moyen entre la demande et le départ, en jours.</p></div></div>
+        <div class="chart"><canvas id="cAgAnt"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <img src="assets/symbole-navy.png" alt="">
+    <span>Travel Blue · Reporting voyages · Données d'exemple</span>
+    <span class="fx">1 € = 655,957 FCFA · montants TTC</span>
+  </footer>
+</main>
+<script src="assets/chart.umd.min.js"></script>
+<script src="data/donnees.js?v=20261201c"></script>
+<script src="assets/app.js?v=20261201c"></script>
+</body>
+</html>
